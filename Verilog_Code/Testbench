@@ -1,0 +1,98 @@
+`timescale 1ns / 1ps
+
+module sim();
+
+    // Inputs
+    reg write_clk;
+    reg write_rst;
+    reg read_rst;
+    reg write_en;
+    reg read_en;
+    reg [7:0] write_data;
+
+    // Outputs
+    wire [6:0] seg;
+    wire dp;
+    wire [3:0] an;
+    wire full;
+    wire empty;
+    wire [7:0] read_data;
+
+    // Instantiate the FIFO controller
+    fifo_controller uut (
+        .write_clk(write_clk),
+        .write_rst(write_rst),
+        .read_rst(read_rst),
+        .write_en(write_en),
+        .read_en(read_en),
+        .write_data(write_data),
+        .seg(seg),
+        .dp(dp),
+        .an(an),
+        .full(full),
+        .empty(empty),
+        .read_data(read_data)
+    );
+
+    // Clock generation (write clock = 10ns period)
+    initial write_clk = 0;
+    always #5 write_clk = ~write_clk;
+
+    // Reset procedure
+    initial begin
+        write_rst = 1;
+        read_rst = 1;
+        write_en = 0;
+        read_en = 0;
+        write_data = 0;
+        #20;
+        write_rst = 0;
+        read_rst = 0;
+    end
+
+    // Test sequence
+    initial begin
+        // Wait for reset deassertion
+        #25;
+
+        // Write some data into FIFO
+        write_en = 1;
+        write_data = 8'hA5;  #10;
+        write_data = 8'h3C;  #10;
+        write_data = 8'h7F;  #10;
+        write_data = 8'h12;  #10;
+        write_en = 0;
+
+        // Wait a bit, then start reading
+        #100;
+        read_en = 1;
+
+        // Read multiple data
+        #200;
+        read_en = 0;
+
+        // Write more data to check full condition
+        #50;
+        write_en = 1;
+        write_data = 8'h99;  #10;
+        write_data = 8'h55;  #10;
+        write_en = 0;
+
+        // Read remaining data
+        #100;
+        read_en = 1;
+        #100;
+        read_en = 0;
+
+        // Finish simulation
+        #100;
+        $finish;
+    end
+
+    // Monitor signals
+    initial begin
+        $monitor("Time=%0t | Write_en=%b | Read_en=%b | Write_data=%h | Read_data=%h | Full=%b | Empty=%b | AN=%b | SEG=%b",
+                 $time, write_en, read_en, write_data, read_data, full, empty, an, seg);
+    end
+
+endmodule
