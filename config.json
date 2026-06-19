@@ -1,0 +1,23 @@
+{
+    "DESIGN_NAME": "fifo_controller",
+
+    "VERILOG_FILES": [
+        "dir::fifo_controller.v"
+    ],
+
+    "CLOCK_PORT": "write_clk",
+    "CLOCK_PERIOD": 10,
+
+    "FP_CORE_UTIL": 40,
+
+    "PL_TARGET_DENSITY": 0.60,
+
+    "DIE_AREA": "0 0 200 200",
+
+    "FP_PDN_VPITCH": 30,
+    "FP_PDN_HPITCH": 30,
+
+    "RUN_CTS": 1,
+    "RUN_FILL_INSERTION": 1,
+    "RUN_TAP_DECAP_INSERTION": 1
+}
