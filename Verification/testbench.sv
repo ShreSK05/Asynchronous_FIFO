@@ -75,8 +75,7 @@ module tb_async_fifo;
     end
   end
 
-  // ---------------- checker: no state change on blocked ops ----------------
-  // wptr must not move when write attempted while full; rptr must not move when empty
+
   reg [5:0] wptr_prev, rptr_prev;
   reg       wblk, rblk;
   always @(posedge write_clk) begin
@@ -328,13 +327,7 @@ module tb_async_fifo;
 
 
 `ifdef FULL_SV
-  // ======================================================================
-  // OPTIONAL (commercial simulators: VCS / Questa / Xcelium / Riviera-PRO)
-  // Enable with compile option:  +define+FULL_SV
-  // ======================================================================
-
-  // ---------------- SystemVerilog Assertions ----------------
-  // 1) write pointer must hold when a write is attempted while FULL
+ 
   a_no_overflow: assert property (
       @(posedge write_clk) disable iff (write_rst)
       (write_en && full) |=> $stable(dut.wptr_bin))
