@@ -1,12 +1,5 @@
 `timescale 1ns / 1ps
-// ============================================================================
-// Self-checking testbench for fifo_controller (async FIFO, 8-bit, 64 entries)
-//   - Scoreboard with reference queue model
-//   - Directed tests + constrained-random test
-//   - Procedural checkers (flags, overflow, underflow, reset)
-//   - Functional coverage (manual bins, works on every simulator)
-//   - Optional: covergroup + SVA   -> compile with +define+FULL_SV
-// ============================================================================
+
 `define ERR(msg) begin errors = errors + 1; if (errors <= 20) $display msg; end
 
 module tb_async_fifo;
